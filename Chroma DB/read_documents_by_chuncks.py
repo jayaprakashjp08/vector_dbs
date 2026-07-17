@@ -75,9 +75,28 @@ def store_chuncks(chuncks):
 
     print(final_result)
 
-    
+def search(query):
+    query_embedding = model.encode(query).tolist()
+
+    result = collection.query(
+        query_embeddings=[query_embedding],
+        n_results=3
+    )
+
+    for i, doc in enumerate(result["documents"][0]):
+        print(f"{doc} and distance is {result['distances'][0][i]}")
+
 # file_path = input("Document Path : ")
-file_path = r"C:\Users\harin\OneDrive\Documents\Projects\vector_dbs\Files\HARITHA sap abap resume.docx"
-words = get_file_details(file_path)
-chunck_text = chunk_text(words)
-store_chuncks(chunck_text)
+option = input("Enter Option: ")
+if(option == 'add'):
+    file_path = r"C:\Users\harin\OneDrive\Documents\Projects\vector_dbs\Files\HARITHA sap abap resume.docx"
+    words = get_file_details(file_path)
+    chunck_text = chunk_text(words)
+    store_chuncks(chunck_text)
+elif option == 'search':
+    query = input("Enter Query: ")
+    search(query)
+
+# Delete collection
+# client.delete_collection("documents")
+# print("done")
